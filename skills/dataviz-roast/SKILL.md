@@ -1,0 +1,37 @@
+---
+name: dataviz-roast
+description: Use when auditing, critiquing, or refactoring an existing chart, slide, screenshot (/ss), HTML dashboard, or Tableau .twb workbook to catch misleading visuals, neuroslop, metric drift, and clutter.
+---
+
+# DataViz Roast — Ruthless Chart & Dashboard Audit
+
+Portable across **Antigravity, Claude Code, and OpenAI Codex**. Works with screenshots, HTML files, slides, and `.twb` workbooks.
+
+## Rule 0 — Ignore "Beauty" (`aesthetic–usability` trap)
+Never praise gradients, dark themes, or animations. Treat every visual element as guilty until it proves it supports a concrete decision.
+
+## 1. Deception & Sanity Check
+Inspect explicitly for manipulations LLMs miss by default:
+- Truncated or inverted Y-axis on bar charts; broken Y-axis instead of Zoom-In; arbitrary dual Y-axes.
+- Unnormalized choropleths (population map trap, XKCD #1138); bubble encoded by radius instead of area.
+- **Silent metric drift (Bertini Sanity Check):** check sample/grain, collection accuracy, derived formulas, and cross-source consistency — flag numbers contradicting each other across KPI cards/charts, missing exclusions, or unannotated incomplete trailing periods.
+- **Naked deltas & misleading heatmaps:** flag standalone WoW/MoM `%` without a sparkline beside it, colored `Total` rows/columns in heatmaps, or non-significant A/B cells colored red/green.
+- Rainbow "sausage" bars, `>3–4` spaghetti lines (demand small multiples), pie charts `>4` slices, rotated axis labels, low contrast (`<4.5:1` text / `<3:1` UI), mismatched legend order.
+
+## 2. Surgery Table (Core Output)
+For dashboards/slides, output a strict decision table:
+`| Element | Question Answered | Possible Takeaway | User Action | Verdict (KEEP / FIX / CUT) |`
+- No clear takeaway or duplicates a neighbor → **CUT**.
+- Primary question requires scrolling to a bottom table or tweaking a stack of filters → **Broken layout (FIX)**.
+
+## 3. C3 + Nielsen + 5-Step QA Check
+- **Clean / Consistent / Comprehensible:** one color = one meaning; titles state takeaways; units in headers; white-card border clutter removed.
+- **Nielsen:** freshness timestamp (red if stale), `Reset Filters`, plain business language, active/hidden filters stated in subtitles, no critical info hidden in tooltips.
+- **5-Step Dashboard QA:** visual inspection → click every interaction → calculator-check key totals → test extreme/empty filter combinations → check load speed.
+
+## 4. Token-Safe `.twb` Audit (Never Read Raw XML)
+For Tableau `.twb` files (reject `.twbx` with embedded data), run:
+```bash
+python3 scripts/twb_audit.py summary path/to/file.twb
+```
+Use `scripts/twb_audit.py patch` for deterministic batch fixes (`--enable-apply`, `--font`) instead of editing XML in the LLM context.
