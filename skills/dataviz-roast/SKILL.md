@@ -5,7 +5,7 @@ description: Use when auditing, critiquing, or refactoring an existing chart, sl
 
 # DataViz Roast — Ruthless Chart & Dashboard Audit
 
-Portable across **Antigravity, Claude Code, and OpenAI Codex**. Works with screenshots, HTML files, slides, and `.twb` workbooks.
+Portable across **OpenAI Codex, Antigravity, and Claude Code**. Works with screenshots, HTML files, slides, and `.twb` workbooks.
 
 ## Rule 0 — Ignore "Beauty" (`aesthetic–usability` trap)
 Never praise gradients, dark themes, or animations. Treat every visual element as guilty until it proves it supports a concrete decision.
@@ -30,8 +30,8 @@ For dashboards/slides, output a strict decision table:
 - **5-Step Dashboard QA:** visual inspection → click every interaction → calculator-check key totals → test extreme/empty filter combinations → check load speed.
 
 ## 4. Token-Safe `.twb` Audit (Never Read Raw XML)
-For Tableau `.twb` files (reject `.twbx` with embedded data), run:
+For Tableau `.twb` files (reject `.twbx` with embedded data), run from repo root:
 ```bash
-python3 scripts/twb_audit.py summary path/to/file.twb
+python3 .agents/skills/dataviz-roast/scripts/twb_audit.py summary path/to/file.twb
 ```
-Use `scripts/twb_audit.py patch` for deterministic batch fixes (`--enable-apply`, `--font`) instead of editing XML in the LLM context.
+Checks dual-axis shelves/panes, raw/non-`mart_*` tables, `AVG([ratio])` calcs, live vs extract, embedded usernames, multi-select filters missing Apply, and font sprawl. Use `patch` (`--enable-apply`, `--font`) for namespace-safe XML fixes instead of editing XML in the LLM context.

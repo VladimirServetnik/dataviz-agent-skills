@@ -1,7 +1,7 @@
 # Tableau Reference (Companion to `TomerMoskov/tableau-ai-skill`)
 
 ## 1. Interop With `tableau-ai-skill` (`tableau-twb`)
-When `tableau-twb` is installed (e.g., in Claude Code / Codex workspaces), split responsibilities cleanly:
+When `tableau-twb` (`tableau-ai-skill`) is installed in Codex / Claude Code workspaces, split responsibilities cleanly:
 - **`dataviz-studio` owns product logic, encoding, and visual design** (Gates 1–2).
 - **`tableau-twb` owns XML AST generation and structural validation** (`generate_twb.py`, `parse_twb.py`, `xml.etree.ElementTree`, `<datasource-dependencies>`).
 
@@ -15,5 +15,5 @@ Override these Phase 1f / Phase 2 defaults before approving Gate 1 & Gate 2 in `
 ## 3. Tableau Engineering Hygiene & "Golden Hacks"
 - **Naming & folders:** `Sales PY`, `Sales vs PY, %`, mark parameterized fields (`w param`); split complex calcs into numbered folders (`1.1`, `1.2`); comments explain **WHY**, not WHAT; name sheets `KPI Sales`, `Bar Region` and match tab colors to dashboard tabs.
 - **4 Golden Hacks:** (1) blank objects for padding/proximity, (2) separate text boxes for 80% of chart titles, (3) reference lines to sync axes across sheets, (4) `CASE WHEN x > 0 THEN '▲' ELSE '' END` for dynamic colored arrows.
-- **Safe `.twb` maintenance:** inspect/batch-edit `.twb` (XML only, no data/credentials — never `.twbx`) via Python `ElementTree` (`parse_twb.py`) for tooltip cleanup, font standardization, and enabling `Apply` buttons on filters.
-- **Performance:** move custom SQL to dbt/pre-aggregated tables; prefer tall tables over wide.
+- **Safe `.twb` maintenance & audit:** inspect/batch-edit `.twb` (XML only, no data/credentials — never `.twbx`) via `.agents/skills/dataviz-roast/scripts/twb_audit.py summary <file.twb>` (and `patch` for `--enable-apply` / `--font`).
+- **Performance & Refresh:** connect ONLY to pre-aggregated `mart_*` tables (never raw `events_*`), prefer tall tables over wide, and use **Full Extract Refresh** (not incremental `date > max`) whenever upstream GA4/CRM rows can change retroactively.

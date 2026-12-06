@@ -5,7 +5,7 @@ description: Use when creating charts, data tables, executive slides, or interac
 
 # DataViz Studio — Decision-First Charts & Dashboards
 
-Portable across **Antigravity, Claude Code, and OpenAI Codex** (`Python`, `HTML`, `Tableau`, `Excel`).
+Portable across **OpenAI Codex, Antigravity, and Claude Code** (`Python`, `HTML`, `Tableau`, `Excel`).
 
 ## 1. Anti-Slop & Grain Gate (Before Code)
 - **Ask, never invent:** confirm audience, decision supported, metric formulas, exclusions (returns/cancellations/test rows), and incomplete trailing periods.
@@ -17,12 +17,14 @@ Portable across **Antigravity, Claude Code, and OpenAI Codex** (`Python`, `HTML`
 - **Hard bans:** no dual Y-axes (stack aligned charts or index to `100`), no broken Y-axis (use Zoom-In panel), no pies `>4` slices or in interactive dashboards, no unnormalized choropleths (XKCD #1138), no 2D-scatter jitter, no inverted Y-axis, no rainbow "sausage" bars, no rotated axis labels.
 - **Tables & Style:** column order `Object → Primary Metric → Comparison → Δ → Note`; never mix hierarchy levels in one row block; 1 sans-serif + `tabular-nums` / monospace for numbers; size scale ×2; left-align text, right-align numbers & numeric headers; **1 accent color for deviations** (rest neutral gray; A/B control always gray, color only statistically significant cells); legend order matches plotted series; dates `1 Jan'25`; `%` decimals `>5%→0`, `1–5%→1`, `<1%→2`. Title states the takeaway.
 
-## 3. Load Exactly ONE Stack Reference
+## 3. Load Matching Stack Reference (+ `patterns.md` when needed)
 - Python (`matplotlib`/`plotly`) → `references/python.md` (+ `assets/clean_bi.mplstyle`)
 - HTML / standalone dashboard → `references/html.md`
 - Tableau (`.twb` / `tableau-ai-skill`) → `references/tableau.md`
 - Excel / Google Sheets → `references/excel.md`
-- Chart/table/funnel/Plan-vs-Actual patterns → `references/patterns.md`
+- Also load `references/patterns.md` when building funnels, Plan-vs-Actual/YoY, cohorts, A/B tables, or executive tables.
 
 ## 4. Mandatory `Render → View → Fix`
-Never deliver an uninspected visual: inspect rendered PNG (Python) or `1280px` & `390px` views with zero console errors (HTML), fixing clipped Cyrillic, label collisions, or metric drift.
+Never deliver an uninspected visual:
+- **Python:** render PNG and inspect visually for clipped labels, collisions, or broken Cyrillic.
+- **HTML:** run a headless Playwright check at `1280px` desktop and `390px` mobile (saving screenshots + asserting zero `console.error` / `pageerror`) — if Playwright is unavailable in the sandbox, state that explicitly and provide a 1-command `python3 -m http.server` smoke-check command for manual inspection.
