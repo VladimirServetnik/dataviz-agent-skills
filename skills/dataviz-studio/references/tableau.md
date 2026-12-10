@@ -1,9 +1,14 @@
 # Tableau Reference (Companion to `TomerMoskov/tableau-ai-skill`)
 
-## 1. Interop With `tableau-ai-skill` (`tableau-twb`)
-When `tableau-twb` (`tableau-ai-skill`) is installed in Codex / Claude Code workspaces, split responsibilities cleanly:
-- **`dataviz-studio` owns product logic, encoding, and visual design** (Gates 1–2).
-- **`tableau-twb` owns XML AST generation and structural validation** (`generate_twb.py`, `parse_twb.py`, `xml.etree.ElementTree`, `<datasource-dependencies>`).
+## 1. Token-Efficient Workflow (`dashboard_spec.json` → `.twb`) & Interop
+Never write 400 lines of `ElementTree` XML boilerplate from scratch or load multi-thousand-word manuals into context for standard dashboards:
+1. Draft a compact `dashboard_spec.json` (~50–80 lines; see `assets/dashboard_spec.example.json`) with `meta`, `datasource` (`excel`/`csv`/`database`/`sqlproxy`), `calculated_fields`, `global_filters`, and `worksheets` (`grid.row/col/col_span`).
+2. Compile and L1-validate deterministically:
+   ```bash
+   python3 scripts/spec_to_twb.py build dashboard_spec.json --out dashboard.twb
+   ```
+3. Audit without loading raw XML: `python3 ../dataviz-roast/scripts/twb_audit.py summary dashboard.twb`.
+4. **Interop with `TomerMoskov/tableau-ai-skill` (`tableau-twb`):** invoke `tableau-twb` only when extending the generated `.twb` with advanced Tableau-specific features (complex LODs, Hyper/REST API publishing, custom mark layouts). Always keep `dataviz-studio` design overrides below.
 
 ## 2. Mandatory Overrides of `tableau-ai-skill` Defaults
 Override these Phase 1f / Phase 2 defaults before approving Gate 1 & Gate 2 in `tableau-twb`:

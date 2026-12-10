@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "dashboard_name": "Regional Sales Plan vs Actual",
+    "title": "Северо-Запад и Урал отстают от плана в текущем квартале",
+    "subtitle": "Выручка, млн ₽ · без отменённых и тестовых заказов · Обновлено: 08 Dec'26",
+    "tableau_version": "2024.2",
+    "platform": "win",
+    "width": 1366,
+    "height": 820,
+    "font": "Inter",
+    "background": "#FFFFFF",
+    "neutral_color": "#98A2B3",
+    "accent_color": "#DC2626",
+    "primary_color": "#2563EB"
+  },
+  "datasource": {
+    "name": "OrdersMart",
+    "type": "excel",
+    "filepath": "/path/to/orders.xlsx",
+    "sheet_name": "Orders",
+    "grain": "1 row = 1 completed order line",
+    "exclusions": "status != 'cancelled' AND is_test = 0",
+    "columns": [
+      {"name": "Order Date", "datatype": "date", "role": "dimension"},
+      {"name": "Region", "datatype": "string", "role": "dimension"},
+      {"name": "Category", "datatype": "string", "role": "dimension"},
+      {"name": "Revenue", "datatype": "real", "role": "measure"},
+      {"name": "Plan Revenue", "datatype": "real", "role": "measure"}
+    ]
+  },
+  "calculated_fields": [
+    {
+      "caption": "Delta vs Plan",
+      "formula": "// Absolute deviation from plan\nSUM([Revenue]) - SUM([Plan Revenue])",
+      "datatype": "real",
+      "role": "measure",
+      "default_format": "+#,##0;-#,##0;0"
+    },
+    {
+      "caption": "Delta vs Plan %",
+      "formula": "// Relative deviation from plan\n(SUM([Revenue]) - SUM([Plan Revenue])) / SUM([Plan Revenue])",
+      "datatype": "real",
+      "role": "measure",
+      "default_format": "+0%;-0%;0%"
+    }
+  ],
+  "global_filters": [
+    {"column": "[Region]", "mode": "checkdropdown", "show_apply": true},
+    {"column": "[Category]", "mode": "checkdropdown", "show_apply": true}
+  ],
+  "active_filter_actions": true,
+  "worksheets": [
+    {
+      "name": "KPI Revenue",
+      "question": "Выполняем ли общий план?",
+      "takeaway": "Общий факт и отклонение Δ abs / Δ %",
+      "mark_type": "Text",
+      "rows": "",
+      "cols": "",
+      "label": "[sum:Revenue:qk]",
+      "grid": {"row": 0, "col": 0, "col_span": 2, "row_weight": 18}
+    },
+    {
+      "name": "Bar Region Filter",
+      "question": "Какие регионы тянут вниз? (клик фильтрует дашборд)",
+      "takeaway": "Активный фильтро-чарт по регионам",
+      "mark_type": "Bar",
+      "rows": "[none:Region:nk]",
+      "cols": "[sum:Revenue:qk]",
+      "label": "[sum:Revenue:qk]",
+      "grid": {"row": 1, "col": 0, "col_span": 1, "row_weight": 44}
+    },
+    {
+      "name": "Line Revenue Trend",
+      "question": "Когда началось отставание?",
+      "takeaway": "Динамика выручки по месяцам",
+      "mark_type": "Line",
+      "rows": "[sum:Revenue:qk]",
+      "cols": "[tmn:Order Date:qk]",
+      "grid": {"row": 1, "col": 1, "col_span": 1, "row_weight": 44}
+    },
+    {
+      "name": "Table Category Detail",
+      "question": "В каких категориях наибольшее отклонение?",
+      "takeaway": "Детализация по категориям: факт, план, Δ",
+      "mark_type": "Text",
+      "rows": "[none:Category:nk]",
+      "cols": "[sum:Revenue:qk]",
+      "grid": {"row": 2, "col": 0, "col_span": 2, "row_weight": 38}
+    }
+  ]
+}
