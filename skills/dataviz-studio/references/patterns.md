@@ -23,6 +23,8 @@ Distilled practitioner patterns for high-signal BI visuals (IBCS, Spark Funnels,
 - **A/B tests:** control group is always **neutral gray**; show pre-test baseline + vertical test-start line; bar charts start at 0; in result tables, color green/red **only for statistically significant** effects (gray/black otherwise), with `Lift/Δ` column before `p-value`; separate primary vs guardrail metrics.
 
 ## 5. Executive Tables
+
+- When the metric has no prescribed precision, format percentages by magnitude: over 5% with 0 decimals, 1–5% with 1, and below 1% with 2.
 - Strict left-to-right flow: `Object → Primary Metric → Comparison → Deviation (Δ) → Note`.
 - Keep all rows at the same hierarchy level (separate totals visually with a divider and bold weight).
 - Use `tabular-nums` (or monospace font) for numbers, right-aligned with space thousands separators; units in column headers; secondary context (`+8% YoY`) muted in sub-line or tooltip.

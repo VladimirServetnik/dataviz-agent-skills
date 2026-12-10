@@ -5,10 +5,7 @@ description: Use when auditing, critiquing, or refactoring an existing chart, sl
 
 # DataViz Roast — Ruthless Chart & Dashboard Audit
 
-Portable across **OpenAI Codex, Antigravity, and Claude Code**. Works with screenshots, HTML files, slides, and `.twb` workbooks.
-
-## Rule 0 — Ignore "Beauty" (`aesthetic–usability` trap)
-Never praise gradients, dark themes, or animations. Treat every visual element as guilty until it proves it supports a concrete decision.
+Judge visual choices by the decisions they support. Appearance alone earns no credit.
 
 ## 1. Deception & Sanity Check
 Inspect explicitly for manipulations LLMs miss by default:
@@ -27,11 +24,13 @@ For dashboards/slides, output a strict decision table:
 ## 3. C3 + Nielsen + 5-Step QA Check
 - **Clean / Consistent / Comprehensible:** one color = one meaning; titles state takeaways; units in headers; white-card border clutter removed.
 - **Nielsen:** freshness timestamp (red if stale), `Reset Filters`, plain business language, active/hidden filters stated in subtitles, no critical info hidden in tooltips.
-- **5-Step Dashboard QA:** visual inspection → click every interaction → calculator-check key totals → test extreme/empty filter combinations → check load speed.
+- **5-Step Dashboard QA:** visual inspection → click every interaction → reconcile key totals against an independent source → test extreme/empty filter combinations → check load speed.
+
+For HTML, use the [shared smoke rules](../dataviz-studio/references/html.md) from the installed Studio skill. Reuse matching browser evidence. Keep the decision table, independent reconciliation and any uncovered five-step QA. If Studio is unavailable, record browser evidence locally.
 
 ## 4. Token-Safe `.twb` Audit (Never Read Raw XML)
-For Tableau `.twb` files (reject `.twbx` with embedded data), run from repo root:
+For Tableau `.twb` files (reject `.twbx` with embedded data), set `ROAST_DIR` to the directory containing the `SKILL.md` your client loaded and run:
 ```bash
-python3 .agents/skills/dataviz-roast/scripts/twb_audit.py summary path/to/file.twb
+python3 "$ROAST_DIR/scripts/twb_audit.py" summary path/to/file.twb
 ```
 Checks dual-axis shelves/panes, raw/non-`mart_*` tables, `AVG([ratio])` calcs, live vs extract, embedded usernames, multi-select filters missing Apply, and font sprawl. Use `patch` (`--enable-apply`, `--font`) for namespace-safe XML fixes instead of editing XML in the LLM context.
