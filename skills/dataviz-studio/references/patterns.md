@@ -7,6 +7,7 @@ Distilled practitioner patterns for high-signal BI visuals (IBCS, Spark Funnels,
 - **Alternative — BANs + Decomposition:** top-row stage KPIs with conversion arrows between them + segment breakdown bar chart below (cross-filtered by click).
 
 ## 2. Plan vs Actual & YoY Comparisons (IBCS-Inspired)
+- **KPI block layout:** show Actual prominently and Plan after a `/` in muted gray at half the primary font size; pair with a compact bullet/progress bar (`%` of plan). Show **run rate** as absolute value + `%` of plan (green above plan, red below); omit run rate when it cannot be computed.
 - Visually distinguish Plan vs Actual (muted wide background bar, hollow outline, or bullet marker for Plan; solid bar for Actual; dashed line for Plan on time series).
 - Always show **both relative `%` and absolute `Δ`** with explicit `Δ` sign.
 - Neutral gray when on target; **single accent color only on misses/deviations** (cleaner and more colorblind-safe than red-yellow-green traffic lights).
